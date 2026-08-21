@@ -135,53 +135,51 @@
   </div>
 
   <script>
-    const csvUrl = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQUwpIODX_In3ALlnk1K5WQ5AASNnjaFniWkM6M0p1_KUK70oNGvtaF9RJ40WS78-8zqqNtxfqOq8l9/pub?output=csv';
+    const csvUrl = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQUwpIODX_In3ALlnk1K5WQ5AASNnjaFniWkM6M0p1_KUK70oNGvtaF9RJ40WS78-8zqqNtxfqOq8l9/pub?gid=0&single=true&output=csv';
     let allProducts = [];
 
-    // ตัวอ่าน CSV มาตรฐานรองรับข้อความภาษาไทยและเครื่องหมายจุลภาค
-    function parseCSVRow(str) {
-      const arr = [];
-      let quote = false;
-      let col = '';
-      for (let c = 0; c < str.length; c++) {
-        let cc = str[c], nc = str[c+1];
-        if (cc === '"') {
-          if (quote && nc === '"') { col += '"'; ++c; }
-          else { quote = !quote; }
-        } else if (cc === ',' && !quote) {
-          arr.push(col.trim());
-          col = '';
+    // ฟังก์ชันแยกแถว CSV ให้แม่นยำ
+    function parseCSV(text) {
+      const p = '', row = [''], ret = [row];
+      let i = 0, r = 0, s = !0, l;
+      for (l of text) {
+        if ('"' === l) {
+          if (s && l === p) row[i] += l;
+          s = !s;
+        } else if (',' === l && s) {
+          l = row[++i] = '';
+        } else if ('\n' === l && s) {
+          if ('\r' === p) row[i] = row[i].slice(0, -1);
+          row = ret[++r] = [l = '']; i = 0;
         } else {
-          col += cc;
+          row[i] += l;
         }
+        p = l;
       }
-      arr.push(col.trim());
-      return arr;
+      return ret;
     }
 
     async function loadProducts() {
       try {
-        const response = await fetch(csvUrl + '&t=' + new Date().getTime());
+        const response = await fetch(csvUrl + '&cachebust=' + new Date().getTime());
         const text = await response.text();
-        const lines = text.split(/\r\n|\n/);
+        const data = parseCSV(text);
         
         allProducts = [];
-        for (let i = 1; i < lines.length; i++) {
-          if (!lines[i].trim()) continue;
-          const row = parseCSVRow(lines[i]);
-          if (row.length >= 2) {
-            const title = row[0].replace(/^"|"$/g, '');
-            const link = row[1].replace(/^"|"$/g, '');
-            let img = row[2] ? row[2].replace(/^"|"$/g, '') : '';
-            
-            // ปรับลิงก์รูปภาพให้ถูกต้อง
-            if (img && !img.startsWith('http')) {
-              img = 'https://' + img;
-            }
+        for (let i = 1; i < data.length; i++) {
+          const row = data[i];
+          if (!row || row.length < 2) continue;
+          
+          const title = (row[0] || '').trim();
+          const link = (row[1] || '').trim();
+          let img = (row[2] || '').trim();
 
-            if (title && link && link.startsWith('http')) {
-              allProducts.push({ title, link, img });
-            }
+          if (img && !img.startsWith('http')) {
+            img = 'https://' + img;
+          }
+
+          if (title && link && link.includes('http')) {
+            allProducts.push({ title, link, img });
           }
         }
         renderProducts(allProducts);
@@ -199,7 +197,7 @@
 
       container.innerHTML = products.map(item => {
         const imgTag = item.img 
-          ? `<img src="${item.img}" class="product-img" alt="${item.title}" onerror="this.src='https://via.placeholder.com/100?text=Shopee'"/>` 
+          ? `<img src="${item.img}" class="product-img" alt="${item.title}" onerror="this.style.display='none'"/>` 
           : '';
         return `
           <a href="${item.link}" class="product-card" target="_blank" rel="noopener noreferrer">
