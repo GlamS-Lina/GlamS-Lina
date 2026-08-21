@@ -3,96 +3,130 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <!-- บรรทัดนี้ปลดล็อกรูปภาพ Shopee ให้แสดงผล 100% -->
   <meta name="referrer" content="no-referrer" />
   <title>GlamS-Lina</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: sans-serif; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body { background-color: #f4f6f8; padding: 20px 12px; display: flex; justify-content: center; }
     .container { width: 100%; max-width: 500px; text-align: center; }
-    h1 { font-size: 1.4rem; color: #222; margin-bottom: 4px; }
+    h1 { font-size: 1.4rem; color: #222; margin-bottom: 4px; font-weight: bold; }
     p { font-size: 0.85rem; color: #666; margin-bottom: 16px; }
-    .search { width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #ccc; margin-bottom: 16px; font-size: 0.9rem; }
-    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .card { background: #fff; border-radius: 10px; overflow: hidden; border: 1px solid #eee; text-decoration: none; display: flex; flex-direction: column; }
-    .card img { width: 100%; height: 160px; object-fit: cover; background: #eee; }
+    .search { width: 100%; padding: 12px 16px; border-radius: 12px; border: 1px solid #ddd; margin-bottom: 16px; font-size: 0.9rem; outline: none; background: #fff; }
+    .search:focus { border-color: #ee4d2d; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .card { background: #fff; border-radius: 12px; overflow: hidden; border: 1px solid #eaeaea; text-decoration: none; display: flex; flex-direction: column; box-shadow: 0 2px 6px rgba(0,0,0,0.03); transition: transform 0.15s; }
+    .card:active { transform: scale(0.98); }
+    .card img { width: 100%; height: 160px; object-fit: cover; background: #f0f0f0; }
     .info { padding: 10px; text-align: left; display: flex; flex-direction: column; justify-content: space-between; flex: 1; }
-    .title { font-size: 0.8rem; color: #333; height: 2.4em; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; margin-bottom: 8px; line-height: 1.2; }
-    .btn { background: #ee4d2d; color: #fff; text-align: center; padding: 6px; border-radius: 6px; font-size: 0.75rem; font-weight: bold; }
+    .title { font-size: 0.82rem; color: #333; height: 2.4em; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; margin-bottom: 10px; line-height: 1.25; font-weight: 500; }
+    .btn { background: #ee4d2d; color: #fff; text-align: center; padding: 8px 0; border-radius: 8px; font-size: 0.78rem; font-weight: 600; }
   </style>
 </head>
 <body>
   <div class="container">
     <h1>GlamS-Lina ✨</h1>
-    <p>รวมพิกัดของใช้ดีบอกต่อ</p>
+    <p>รวมพิกัดของใช้ดีบอกต่อ & ช้อป Shopee</p>
     <input type="text" class="search" placeholder="🔍 ค้นหาสินค้า..." onkeyup="search(this.value)">
+    
     <div class="grid" id="list">
-      <a href="https://s.shopee.co.th/7VFlpIOL5y" class="card" target="_blank">
-        <img src="https://down-th.img.susercontent.com/file/th-11134207-81ztf-mctrdva5wvbiebf.webp">
-        <div class="info"><div class="title">Journal Body Oil (The Legacy) บอดี้ออยล์ผิวฉ่ำโกลว์</div><div class="btn">พิกัด Shopee 🛒</div></div>
+      <!-- Journal Body Oil -->
+      <a href="https://s.shopee.co.th/7VFlpIOL5y" class="card" target="_blank" rel="noopener noreferrer">
+        <img src="https://down-th.img.susercontent.com/file/th-11134207-7r98r-lvl6uruqla2q77.webp" alt="Journal Body Oil">
+        <div class="info"><div class="title">Journal Body Oil (The Legacy) ผิวฉ่ำโกลว์</div><div class="btn">พิกัด Shopee 🛒</div></div>
       </a>
-      <a href="https://s.shopee.co.th/4Vc3nehKzc" class="card" target="_blank">
-        <img src="https://down-th.img.susercontent.com/file/th-11134207-81ztf-mctrdva5wvbiebf.webp">
-        <div class="info"><div class="title">ข้อต่อก็อก CB-303 ปลั๊กชาร์จ 2500W มัลติฟังก์ชัน</div><div class="btn">พิกัด Shopee 🛒</div></div>
+
+      <!-- ข้อต่อก็อก CB-303 -->
+      <a href="https://s.shopee.co.th/4Vc3nehKzc" class="card" target="_blank" rel="noopener noreferrer">
+        <img src="https://down-th.img.susercontent.com/file/th-11134207-82014-mh0a0a5sncvja1.webp" alt="ข้อต่อก็อก">
+        <div class="info"><div class="title">ข้อต่อก็อก CB-303 ปลั๊กชาร์จ 2500W</div><div class="btn">พิกัด Shopee 🛒</div></div>
       </a>
-      <a href="https://s.shopee.co.th/qilRj375Q" class="card" target="_blank">
-        <img src="https://down-th.img.susercontent.com/file/th-11134207-82014-mjv243i2l7uu45.webp">
-        <div class="info"><div class="title">โคมไฟ LED ไฟเพดาน โมเดิร์นวงกลม 3 สี + รีโมท</div><div class="btn">พิกัด Shopee 🛒</div></div>
+
+      <!-- โคมไฟ LED -->
+      <a href="https://s.shopee.co.th/qilRj375Q" class="card" target="_blank" rel="noopener noreferrer">
+        <img src="https://down-th.img.susercontent.com/file/th-11134207-82014-mjv243i2l7uu45.webp" alt="โคมไฟ LED">
+        <div class="info"><div class="title">โคมไฟ LED ไฟเพดาน โมเดิร์นวงกลม 3 สี</div><div class="btn">พิกัด Shopee 🛒</div></div>
       </a>
-      <a href="https://s.shopee.co.th/6VN8CLNk4j" class="card" target="_blank">
-        <img src="https://down-th.img.susercontent.com/file/th-11134207-81ztq-moxb853x48b1b6.webp">
-        <div class="info"><div class="title">กางเกงอนามัยผู้หญิง Kuco แพ็ค 20 ชิ้น นุ่มสบาย</div><div class="btn">พิกัด Shopee 🛒</div></div>
+
+      <!-- กางเกงอนามัยผู้หญิง Kuco (รูปนี้ขึ้นชัดเจนแล้ว) -->
+      <a href="https://s.shopee.co.th/6VN8CLNk4j" class="card" target="_blank" rel="noopener noreferrer">
+        <img src="https://down-th.img.susercontent.com/file/th-11134207-81ztq-moxb853x48b1b6.webp" alt="กางเกงอนามัย Kuco">
+        <div class="info"><div class="title">กางเกงอนามัยผู้หญิง Kuco แพ็ค 20 ชิ้น</div><div class="btn">พิกัด Shopee 🛒</div></div>
       </a>
-      <a href="https://s.shopee.co.th/5L8AOKAw20" class="card" target="_blank">
-        <img src="https://down-th.img.susercontent.com/file/th-11134207-81ztq-mlomclw45c1ct.webp">
+
+      <!-- TIA น้ำยาทำความสะอาดเครื่องซักผ้า -->
+      <a href="https://s.shopee.co.th/5L8AOKAw20" class="card" target="_blank" rel="noopener noreferrer">
+        <img src="https://down-th.img.susercontent.com/file/th-11134207-81ztq-mlomclw45c1ct.webp" alt="TIA น้ำยาซักผ้า">
         <div class="info"><div class="title">TIA น้ำยาทำความสะอาดเครื่องซักผ้า 500ml [1 แถม 1]</div><div class="btn">พิกัด Shopee 🛒</div></div>
       </a>
-      <a href="https://s.shopee.co.th/1QHsRcn0QC" class="card" target="_blank">
-        <img src="https://down-th.img.susercontent.com/file/th-11134207-81ztq-mqbobwdzz7nt5a.webp">
-        <div class="info"><div class="title">Nuriv Neuriber 30 Capsules บำรุงระบบประสาท</div><div class="btn">พิกัด Shopee 🛒</div></div>
+
+      <!-- Nuriv Neuriber -->
+      <a href="https://s.shopee.co.th/1QHsRcn0QC" class="card" target="_blank" rel="noopener noreferrer">
+        <img src="https://down-th.img.susercontent.com/file/th-11134207-81ztq-mqbobwdzz7nt5a.webp" alt="Nuriv Neuriber">
+        <div class="info"><div class="title">Nuriv Neuriber 30 Capsules บำรุงประสาท</div><div class="btn">พิกัด Shopee 🛒</div></div>
       </a>
-      <a href="https://s.shopee.co.th/5L8AocufyW" class="card" target="_blank">
-        <img src="https://down-th.img.susercontent.com/file/th-11134207-7rasl-m7dijijc8uvy57.webp">
+
+      <!-- TOTORI หมอน ขุนเขา -->
+      <a href="https://s.shopee.co.th/5L8AocufyW" class="card" target="_blank" rel="noopener noreferrer">
+        <img src="https://down-th.img.susercontent.com/file/th-11134207-7rasl-m7dijijc8uvy57.webp" alt="TOTORI หมอน">
         <div class="info"><div class="title">TOTORI หมอน ขุนเขา (Cloud model) หมอนหนุน</div><div class="btn">พิกัด Shopee 🛒</div></div>
       </a>
-      <a href="https://s.shopee.co.th/70J0oGDmUg" class="card" target="_blank">
-        <img src="https://down-th.img.susercontent.com/file/th-11134207-81ztk-mo7rs2zul30idf.webp">
+
+      <!-- ไม้แขวนเสื้อ ซิลิโคน -->
+      <a href="https://s.shopee.co.th/70J0oGDmUg" class="card" target="_blank" rel="noopener noreferrer">
+        <img src="https://down-th.img.susercontent.com/file/th-11134207-81ztk-mo7rs2zul30idf.webp" alt="ไม้แขวนเสื้อ">
         <div class="info"><div class="title">ไม้แขวนเสื้อ ซิลิโคน 10 ชิ้น ไร้รอยพับ</div><div class="btn">พิกัด Shopee 🛒</div></div>
       </a>
-      <a href="https://s.shopee.co.th/qPLGqoJthW" class="card" target="_blank">
-        <img src="https://down-th.img.susercontent.com/file/th-11134207-81ztl-mm1joa4onpdcd.webp">
+
+      <!-- ไม้แขวนเสื้อ 8 ตะขอ -->
+      <a href="https://s.shopee.co.th/qPLGqoJthW" class="card" target="_blank" rel="noopener noreferrer">
+        <img src="https://down-th.img.susercontent.com/file/th-11134207-81ztl-mm1joa4onpdcd.webp" alt="ไม้แขวนเสื้อ 8 ตะขอ">
         <div class="info"><div class="title">ไม้แขวนเสื้อ 8 ตะขอ ประหยัดพื้นที่</div><div class="btn">พิกัด Shopee 🛒</div></div>
       </a>
-      <a href="https://s.shopee.co.th/1Lf24Zum2J" class="card" target="_blank">
-        <img src="https://down-th.img.susercontent.com/file/th-11134207-81ztm-mf207v6w7ie00.webp">
+
+      <!-- น้ำยาซักผ้าสูตรเข้มข้น รีเวลอกซา -->
+      <a href="https://s.shopee.co.th/1Lf24Zum2J" class="card" target="_blank" rel="noopener noreferrer">
+        <img src="https://down-th.img.susercontent.com/file/th-11134207-81ztm-mf207v6w7ie00.webp" alt="รีเวลอกซา">
         <div class="info"><div class="title">น้ำยาซักผ้าสูตรเข้มข้น รีเวลอกซา [2 แถม 1]</div><div class="btn">พิกัด Shopee 🛒</div></div>
       </a>
-      <a href="https://s.shopee.co.th/1QHsTT9QNo" class="card" target="_blank">
-        <img src="https://down-th.img.susercontent.com/file/th-11134207-81ztu-mmwq1u48injube.webp">
+
+      <!-- ช็อตเด็ด ไวท์ บอดี้ ซีรั่ม -->
+      <a href="https://s.shopee.co.th/1QHsTT9QNo" class="card" target="_blank" rel="noopener noreferrer">
+        <img src="https://down-th.img.susercontent.com/file/th-11134207-81ztu-mmwq1u48injube.webp" alt="บอดี้ซีรั่ม">
         <div class="info"><div class="title">ช็อตเด็ด ไวท์ บอดี้ ซีรั่ม 300 มล. [1 แถม 1]</div><div class="btn">พิกัด Shopee 🛒</div></div>
       </a>
-      <a href="https://s.shopee.co.th/1LF25a2Jxh" class="card" target="_blank">
-        <img src="https://down-th.img.susercontent.com/file/sg-11134201-7rdxf-mda0q9n5oxmk20.webp">
+
+      <!-- ครีมกันแดด Ventia -->
+      <a href="https://s.shopee.co.th/1LF25a2Jxh" class="card" target="_blank" rel="noopener noreferrer">
+        <img src="https://down-th.img.susercontent.com/file/sg-11134201-7rdxf-mda0q9n5oxmk20.webp" alt="กันแดด Ventia">
         <div class="info"><div class="title">ครีมกันแดดเจลลี่ Ventia SPF50/PA+++</div><div class="btn">พิกัด Shopee 🛒</div></div>
       </a>
-      <a href="https://s.shopee.co.th/3LQ5TSqeLF" class="card" target="_blank">
-        <img src="https://down-th.img.susercontent.com/file/th-11134207-81ztk-mncq809symte3c.webp">
+
+      <!-- โลชั่น Jabs -->
+      <a href="https://s.shopee.co.th/3LQ5TSqeLF" class="card" target="_blank" rel="noopener noreferrer">
+        <img src="https://down-th.img.susercontent.com/file/th-11134207-81ztk-mncq809symte3c.webp" alt="โลชั่น Jabs">
         <div class="info"><div class="title">โลชั่น Jabs แบบซอง SPF50+ PA+++</div><div class="btn">พิกัด Shopee 🛒</div></div>
       </a>
-      <a href="https://s.shopee.co.th/901TE8P17w" class="card" target="_blank">
-        <img src="https://down-th.img.susercontent.com/file/th-11134207-7r98y-lqtqunkbr1xfs6.webp">
+
+      <!-- ขาตั้งไอแพด -->
+      <a href="https://s.shopee.co.th/901TE8P17w" class="card" target="_blank" rel="noopener noreferrer">
+        <img src="https://down-th.img.susercontent.com/file/th-11134207-7r98y-lqtqunkbr1xfs6.webp" alt="ขาตั้งไอแพด">
         <div class="info"><div class="title">ขาตั้งไอแพด มือถือ หมุน 360 องศา</div><div class="btn">พิกัด Shopee 🛒</div></div>
       </a>
-      <a href="https://s.shopee.co.th/4qEuGmChBi" class="card" target="_blank">
-        <img src="https://down-th.img.susercontent.com/file/th-11134207-81ztk-mkki2imfulmu34.webp">
+
+      <!-- AXON Momo Smart Watch -->
+      <a href="https://s.shopee.co.th/4qEuGmChBi" class="card" target="_blank" rel="noopener noreferrer">
+        <img src="https://down-th.img.susercontent.com/file/th-11134207-81ztk-mkki2imfulmu34.webp" alt="Smart Watch">
         <div class="info"><div class="title">AXON Momo Smart Watch โทรได้ เมนูไทย</div><div class="btn">พิกัด Shopee 🛒</div></div>
       </a>
-      <a href="https://s.shopee.co.th/7FZ5eYEJ5G" class="card" target="_blank">
-        <img src="https://down-th.img.susercontent.com/file/th-11134207-81ztm-mmsld8l3h40182.webp">
+
+      <!-- Xiaomi Redmi Watch 5 Lite -->
+      <a href="https://s.shopee.co.th/7FZ5eYEJ5G" class="card" target="_blank" rel="noopener noreferrer">
+        <img src="https://down-th.img.susercontent.com/file/th-11134207-81ztm-mmsld8l3h40182.webp" alt="Xiaomi Watch">
         <div class="info"><div class="title">Xiaomi Redmi Watch 5 Lite จอ AMOLED</div><div class="btn">พิกัด Shopee 🛒</div></div>
       </a>
     </div>
   </div>
+
   <script>
     function search(txt) {
       let cards = document.querySelectorAll('.card');
