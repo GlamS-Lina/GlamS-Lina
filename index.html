@@ -9,10 +9,10 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     }
     body {
-      background-color: #f7f7f9;
+      background-color: #f6f7f9;
       color: #333333;
       display: flex;
       justify-content: center;
@@ -20,29 +20,30 @@
     }
     .container {
       width: 100%;
-      max-width: 500px;
+      max-width: 480px;
       text-align: center;
     }
     .profile-title {
       font-size: 1.5rem;
       font-weight: 700;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
       color: #1a1a1a;
     }
     .profile-bio {
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       color: #666666;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
     }
     .search-box {
       width: 100%;
       padding: 12px 16px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       border: 1px solid #ddd;
       border-radius: 12px;
       font-size: 0.95rem;
       outline: none;
-      background: #fff;
+      background: #ffffff;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.02);
     }
     .search-box:focus {
       border-color: #ee4d2d;
@@ -61,8 +62,8 @@
       padding: 12px;
       border-radius: 14px;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-      border: 1px solid #ebebeb;
-      transition: all 0.2s ease;
+      border: 1px solid #e8e8e8;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
       text-align: left;
     }
     .product-card:hover {
@@ -71,11 +72,11 @@
       border-color: #ee4d2d;
     }
     .product-img {
-      width: 70px;
-      height: 70px;
+      width: 72px;
+      height: 72px;
       object-fit: cover;
       border-radius: 8px;
-      margin-right: 14px;
+      margin-right: 12px;
       flex-shrink: 0;
       background-color: #f0f0f0;
     }
@@ -104,12 +105,12 @@
       border-radius: 20px;
     }
     .loading {
-      color: #888;
+      color: #777;
       font-size: 0.95rem;
-      padding: 20px;
+      padding: 30px;
     }
     .footer {
-      margin-top: 36px;
+      margin-top: 32px;
       font-size: 0.8rem;
       color: #999999;
     }
@@ -120,12 +121,12 @@
     <h1 class="profile-title">GlamS-Lina ✨</h1>
     <p class="profile-bio">รวมพิกัดของใช้ดีบอกต่อ & ช้อปสินค้า Shopee</p>
 
-    <!-- ช่องค้นหาสินค้า -->
+    <!-- ช่องค้นหา -->
     <input type="text" id="searchInput" class="search-box" placeholder="🔍 ค้นหาสินค้า..." onkeyup="filterProducts()" />
 
     <!-- รายการสินค้า -->
     <div id="productsList" class="products-list">
-      <div class="loading">กำลังโหลดรายการสินค้า...</div>
+      <div class="loading">⏳ กำลังโหลดรายการสินค้า...</div>
     </div>
 
     <div class="footer">
@@ -137,52 +138,55 @@
     const csvUrl = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQUwpIODX_In3ALlnk1K5WQ5AASNnjaFniWkM6M0p1_KUK70oNGvtaF9RJ40WS78-8zqqNtxfqOq8l9/pub?output=csv';
     let allProducts = [];
 
-    function parseCSV(text) {
-      const lines = text.trim().split('\n');
-      const result = [];
-      
-      for (let i = 1; i < lines.length; i++) {
-        const line = lines[i];
-        if (!line.trim()) continue;
-
-        let row = [];
-        let inQuotes = false;
-        let currentValue = '';
-
-        for (let j = 0; j < line.length; j++) {
-          const char = line[j];
-          if (char === '"' && (j === 0 || line[j-1] !== '\\')) {
-            inQuotes = !inQuotes;
-          } else if (char === ',' && !inQuotes) {
-            row.push(currentValue.trim());
-            currentValue = '';
-          } else {
-            currentValue += char;
-          }
-        }
-        row.push(currentValue.trim());
-
-        if (row.length >= 2) {
-          const title = row[0].replace(/^"|"$/g, '');
-          const link = row[1].replace(/^"|"$/g, '');
-          const img = row[2] ? row[2].replace(/^"|"$/g, '') : '';
-          
-          if (title && link) {
-            result.push({ title, link, img });
-          }
+    // ตัวอ่าน CSV มาตรฐานรองรับข้อความภาษาไทยและเครื่องหมายจุลภาค
+    function parseCSVRow(str) {
+      const arr = [];
+      let quote = false;
+      let col = '';
+      for (let c = 0; c < str.length; c++) {
+        let cc = str[c], nc = str[c+1];
+        if (cc === '"') {
+          if (quote && nc === '"') { col += '"'; ++c; }
+          else { quote = !quote; }
+        } else if (cc === ',' && !quote) {
+          arr.push(col.trim());
+          col = '';
+        } else {
+          col += cc;
         }
       }
-      return result;
+      arr.push(col.trim());
+      return arr;
     }
 
     async function loadProducts() {
       try {
-        const response = await fetch(csvUrl);
-        const data = await response.text();
-        allProducts = parseCSV(data);
+        const response = await fetch(csvUrl + '&t=' + new Date().getTime());
+        const text = await response.text();
+        const lines = text.split(/\r\n|\n/);
+        
+        allProducts = [];
+        for (let i = 1; i < lines.length; i++) {
+          if (!lines[i].trim()) continue;
+          const row = parseCSVRow(lines[i]);
+          if (row.length >= 2) {
+            const title = row[0].replace(/^"|"$/g, '');
+            const link = row[1].replace(/^"|"$/g, '');
+            let img = row[2] ? row[2].replace(/^"|"$/g, '') : '';
+            
+            // ปรับลิงก์รูปภาพให้ถูกต้อง
+            if (img && !img.startsWith('http')) {
+              img = 'https://' + img;
+            }
+
+            if (title && link && link.startsWith('http')) {
+              allProducts.push({ title, link, img });
+            }
+          }
+        }
         renderProducts(allProducts);
       } catch (error) {
-        document.getElementById('productsList').innerHTML = '<div class="loading">โหลดข้อมูลไม่สำเร็จ กรุณาลองใหม่อีกครั้ง</div>';
+        document.getElementById('productsList').innerHTML = '<div class="loading">⚠️ โหลดข้อมูลไม่สำเร็จ กรุณาลองใหม่อีกครั้ง</div>';
       }
     }
 
@@ -195,7 +199,7 @@
 
       container.innerHTML = products.map(item => {
         const imgTag = item.img 
-          ? `<img src="${item.img}" class="product-img" alt="${item.title}" onerror="this.style.display='none'"/>` 
+          ? `<img src="${item.img}" class="product-img" alt="${item.title}" onerror="this.src='https://via.placeholder.com/100?text=Shopee'"/>` 
           : '';
         return `
           <a href="${item.link}" class="product-card" target="_blank" rel="noopener noreferrer">
@@ -210,7 +214,7 @@
     }
 
     function filterProducts() {
-      const query = document.getElementById('searchInput').value.toLowerCase();
+      const query = document.getElementById('searchInput').value.toLowerCase().trim();
       const filtered = allProducts.filter(p => p.title.toLowerCase().includes(query));
       renderProducts(filtered);
     }
