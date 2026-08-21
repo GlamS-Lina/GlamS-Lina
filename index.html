@@ -71,6 +71,10 @@
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
       border-color: #ee4d2d;
     }
+    .product-card.featured {
+      border: 1.5px solid #ee4d2d;
+      background: #fffafa;
+    }
     .product-img {
       width: 72px;
       height: 72px;
@@ -83,6 +87,16 @@
     .product-info {
       flex: 1;
       overflow: hidden;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #ffffff;
+      background: #ee4d2d;
+      padding: 2px 6px;
+      border-radius: 4px;
+      margin-bottom: 4px;
     }
     .product-title {
       font-size: 0.9rem;
@@ -104,11 +118,6 @@
       padding: 4px 10px;
       border-radius: 20px;
     }
-    .loading {
-      color: #777;
-      font-size: 0.95rem;
-      padding: 30px;
-    }
     .footer {
       margin-top: 32px;
       font-size: 0.8rem;
@@ -121,12 +130,134 @@
     <h1 class="profile-title">GlamS-Lina ✨</h1>
     <p class="profile-bio">รวมพิกัดของใช้ดีบอกต่อ & ช้อปสินค้า Shopee</p>
 
-    <!-- ช่องค้นหา -->
+    <!-- ช่องค้นหาสินค้า -->
     <input type="text" id="searchInput" class="search-box" placeholder="🔍 ค้นหาสินค้า..." onkeyup="filterProducts()" />
 
-    <!-- รายการสินค้า -->
+    <!-- รายการสินค้าทั้งหมด -->
     <div id="productsList" class="products-list">
-      <div class="loading">⏳ กำลังโหลดรายการสินค้า...</div>
+
+      <!-- สินค้าตัวเด่นล่าสุด -->
+      <a href="https://s.shopee.co.th/7VFlpIOL5y" class="product-card featured" target="_blank" rel="noopener noreferrer">
+        <div class="product-info">
+          <span class="badge">🔥 ไอเทมแนะนำล่าสุด</span>
+          <div class="product-title">🧴 Journal Body Oil (กลิ่น The Legacy) หอมไม้กฤษณา บอดี้ออยล์ผิวฉ่ำโกลว์</div>
+          <span class="buy-btn">ดูพิกัดใน Shopee 🛒</span>
+        </div>
+      </a>
+
+      <!-- รายการสินค้าจากฐานข้อมูลของคุณ -->
+      <a href="https://s.shopee.co.th/4Vc3nehKzc" class="product-card" target="_blank" rel="noopener noreferrer">
+        <div class="product-info">
+          <div class="product-title">ข้อต่อก็อก CB-303 ก็อกเก็บ USB ปลั๊กชาร์จ 2500W มัลติฟังก์ชันปลั๊กเสตริต</div>
+          <span class="buy-btn">ดูพิกัดใน Shopee 🛒</span>
+        </div>
+      </a>
+
+      <a href="https://s.shopee.co.th/qilRj375Q" class="product-card" target="_blank" rel="noopener noreferrer">
+        <div class="product-info">
+          <div class="product-title">โคมไฟ LED ไฟเพดาน โมเดิร์นวงกลม มีทั้งแบบแสงเหลือง ไฟเดี่ยวและแบบ 3 สี + รีโมท</div>
+          <span class="buy-btn">ดูพิกัดใน Shopee 🛒</span>
+        </div>
+      </a>
+
+      <a href="https://s.shopee.co.th/6VN8CLNk4j" class="product-card" target="_blank" rel="noopener noreferrer">
+        <div class="product-info">
+          <div class="product-title">กางเกงอนามัยผู้หญิง Kuco แพ็ค 20 ชิ้น ขอบกระชับเนียน นุ่มสบาย ป้องกันการรั่ว 360°</div>
+          <span class="buy-btn">ดูพิกัดใน Shopee 🛒</span>
+        </div>
+      </a>
+
+      <a href="https://s.shopee.co.th/5L8AOKAw20" class="product-info-wrap product-card" target="_blank" rel="noopener noreferrer">
+        <div class="product-info">
+          <div class="product-title">TIA น้ำยาทำความสะอาดเครื่องซักผ้า 500ml [ซื้อ 1 แถม 1]</div>
+          <span class="buy-btn">ดูพิกัดใน Shopee 🛒</span>
+        </div>
+      </a>
+
+      <a href="https://s.shopee.co.th/1QHsRcn0QC" class="product-card" target="_blank" rel="noopener noreferrer">
+        <div class="product-info">
+          <div class="product-title">Nuriv Neuriber 30 Capsules นูริฟ นูริเบอร์ บำรุงระบบประสาท</div>
+          <span class="buy-btn">ดูพิกัดใน Shopee 🛒</span>
+        </div>
+      </a>
+
+      <a href="https://s.shopee.co.th/5L8AocufyW" class="product-card" target="_blank" rel="noopener noreferrer">
+        <div class="product-info">
+          <div class="product-title">TOTORI หมอน ขุนเขา (Cloud model) หมอนหนุนเพื่อสุขภาพ</div>
+          <span class="buy-btn">ดูพิกัดใน Shopee 🛒</span>
+        </div>
+      </a>
+
+      <a href="https://s.shopee.co.th/70J0oGDmUg" class="product-card" target="_blank" rel="noopener noreferrer">
+        <div class="product-info">
+          <div class="product-title">1 ชุด 10 ชิ้น ไม้แขวนเสื้อ เคลือบซิลิโคน แข็งแรงทนทาน ไร้รอยพับ</div>
+          <span class="buy-btn">ดูพิกัดใน Shopee 🛒</span>
+        </div>
+      </a>
+
+      <a href="https://s.shopee.co.th/qPLGqoJthW" class="product-card" target="_blank" rel="noopener noreferrer">
+        <div class="product-info">
+          <div class="product-title">ไม้แขวนเสื้อ 8 ตะขอ ประหยัดพื้นที่ แขวนสายเดี่ยว/บรา/เนกไท</div>
+          <span class="buy-btn">ดูพิกัดใน Shopee 🛒</span>
+        </div>
+      </a>
+
+      <a href="https://s.shopee.co.th/1Lf24Zum2J" class="product-card" target="_blank" rel="noopener noreferrer">
+        <div class="product-info">
+          <div class="product-title">2 แถม 1 รีเวลอกซาน้ำ 530-650 มล. น้ำยาซักผ้า สูตรเข้มข้น</div>
+          <span class="buy-btn">ดูพิกัดใน Shopee 🛒</span>
+        </div>
+      </a>
+
+      <a href="https://s.shopee.co.th/1QHsTT9QNo" class="product-card" target="_blank" rel="noopener noreferrer">
+        <div class="product-info">
+          <div class="product-title">1 แถม 1 บอดี้เซรั่ม ไวท์เทนนิ่ง โลชั่นบำรุงผิวกาย 300 มล.</div>
+          <span class="buy-btn">ดูพิกัดใน Shopee 🛒</span>
+        </div>
+      </a>
+
+      <a href="https://s.shopee.co.th/1LF25a2Jxh" class="product-card" target="_blank" rel="noopener noreferrer">
+        <div class="product-info">
+          <div class="product-title">ครีมกันแดดเนื้อเจล คุมมัน กันน้ำ ไม่อุดตัน ปกป้องผิว SPF50+ PA++++</div>
+          <span class="buy-btn">ดูพิกัดใน Shopee 🛒</span>
+        </div>
+      </a>
+
+      <a href="https://s.shopee.co.th/3LQ5TSqeLF" class="product-card" target="_blank" rel="noopener noreferrer">
+        <div class="product-info">
+          <div class="product-title">โลชั่น Jabs แบบซอง พกพาสะดวก บำรุงผิวเนียนนุ่ม</div>
+          <span class="buy-btn">ดูพิกัดใน Shopee 🛒</span>
+        </div>
+      </a>
+
+      <a href="https://s.shopee.co.th/901TE8P17w" class="product-card" target="_blank" rel="noopener noreferrer">
+        <div class="product-info">
+          <div class="product-title">ขาตั้งไอแพด ขาตั้งโทรศัพท์ ปรับหมุนได้ 360 องศา แข็งแรงทนทาน</div>
+          <span class="buy-btn">ดูพิกัดใน Shopee 🛒</span>
+        </div>
+      </a>
+
+      <a href="https://s.shopee.co.th/4qEuGmChBi" class="product-card" target="_blank" rel="noopener noreferrer">
+        <div class="product-info">
+          <div class="product-title">Momo Series Smart Watch AXON เมนูไทย โทรได้ รับสายได้</div>
+          <span class="buy-btn">ดูพิกัดใน Shopee 🛒</span>
+        </div>
+      </a>
+
+      <a href="https://s.shopee.co.th/9fKG9mqaAR" class="product-card" target="_blank" rel="noopener noreferrer">
+        <div class="product-info">
+          <div class="product-title">🛍️ พิกัดสินค้า (ชิ้นแรก)</div>
+          <span class="buy-btn">ดูพิกัดใน Shopee 🛒</span>
+        </div>
+      </a>
+
+      <a href="https://s.shopee.co.th/7VFliGSjYy" class="product-card" target="_blank" rel="noopener noreferrer">
+        <div class="product-info">
+          <div class="product-title">🔥 พิกัดสินค้า (ตัวขายดี)</div>
+          <span class="buy-btn">ดูพิกัดใน Shopee 🛒</span>
+        </div>
+      </a>
+
     </div>
 
     <div class="footer">
@@ -135,65 +266,19 @@
   </div>
 
   <script>
-    let allProducts = [];
-
-    // ฟังก์ชันรับข้อมูล JSONP จาก Google โดยตรง (ไม่ติด CORS)
-    function handleData(json) {
-      try {
-        const rows = json.table.rows;
-        allProducts = [];
-
-        rows.forEach(r => {
-          const title = r.c[0] ? r.c[0].v : '';
-          const link = r.c[1] ? r.c[1].v : '';
-          let img = r.c[2] ? r.c[2].v : '';
-
-          if (img && !img.startsWith('http')) {
-            img = 'https://' + img;
-          }
-
-          if (title && link && link.toString().includes('http')) {
-            allProducts.push({ title, link, img });
-          }
-        });
-
-        renderProducts(allProducts);
-      } catch (err) {
-        document.getElementById('productsList').innerHTML = '<div class="loading">⚠️ ไม่พบข้อมูลสินค้าในตาราง</div>';
-      }
-    }
-
-    function renderProducts(products) {
-      const container = document.getElementById('productsList');
-      if (products.length === 0) {
-        container.innerHTML = '<div class="loading">ไม่พบสินค้า</div>';
-        return;
-      }
-
-      container.innerHTML = products.map(item => {
-        const imgTag = item.img 
-          ? `<img src="${item.img}" class="product-img" alt="${item.title}" onerror="this.style.display='none'"/>` 
-          : '';
-        return `
-          <a href="${item.link}" class="product-card" target="_blank" rel="noopener noreferrer">
-            ${imgTag}
-            <div class="product-info">
-              <div class="product-title">${item.title}</div>
-              <span class="buy-btn">ดูพิกัดใน Shopee 🛒</span>
-            </div>
-          </a>
-        `;
-      }).join('');
-    }
-
     function filterProducts() {
-      const query = document.getElementById('searchInput').value.toLowerCase().trim();
-      const filtered = allProducts.filter(p => p.title.toLowerCase().includes(query));
-      renderProducts(filtered);
+      const input = document.getElementById('searchInput').value.toLowerCase();
+      const cards = document.querySelectorAll('.product-card');
+      
+      cards.forEach(card => {
+        const title = card.querySelector('.product-title').innerText.toLowerCase();
+        if (title.includes(input)) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
     }
   </script>
-
-  <!-- ดึงข้อมูลจาก Sheets ID ของคุณโดยตรง -->
-  <script src="https://docs.google.com/spreadsheets/d/136zW1gv77dxOihcTkruyAlukD-sYy7fCdTd3OyT5p7A/gviz/tq?tqx=responseHandler:handleData&sheet=Affiliate_Products"></script>
 </body>
 </html>
