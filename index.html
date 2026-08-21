@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>GlamS-Lina | ช้อปพิกัดไอเทมเด็ด</title>
+  <!-- บรรทัดสำคัญที่ปลดล็อกให้โหลดรูป Shopee ได้ทันที -->
+  <meta name="referrer" content="no-referrer" />
+  <title>GlamS-Lina | รวมพิกัดของใช้ดีบอกต่อ</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -38,7 +40,7 @@
       height: 64px;
       background: #ee4d2d;
       color: #fff;
-      font-size: 28px;
+      font-size: 26px;
       font-weight: 700;
       border-radius: 50%;
       box-shadow: 0 8px 16px rgba(238, 77, 45, 0.25);
@@ -48,7 +50,6 @@
       font-size: 1.45rem;
       font-weight: 700;
       color: #1a202c;
-      letter-spacing: -0.3px;
     }
     .profile-bio {
       font-size: 0.88rem;
@@ -71,14 +72,11 @@
       border-color: #ee4d2d;
       box-shadow: 0 4px 16px rgba(238, 77, 45, 0.15);
     }
-    
-    /* Layout สินค้าแบบ Grid 2 คอลัมน์ */
     .products-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 12px;
     }
-
     .product-card {
       background: #ffffff;
       border-radius: 14px;
@@ -96,7 +94,6 @@
       box-shadow: 0 8px 20px rgba(0,0,0,0.08);
       border-color: #ffd4cb;
     }
-
     .card-img-wrap {
       width: 100%;
       padding-top: 100%;
@@ -123,8 +120,8 @@
       padding: 3px 7px;
       border-radius: 6px;
       box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+      z-index: 1;
     }
-
     .card-body {
       padding: 10px 12px 12px;
       display: flex;
@@ -159,7 +156,6 @@
       background: #ee4d2d;
       color: #ffffff;
     }
-
     .footer {
       text-align: center;
       margin-top: 36px;
@@ -180,7 +176,7 @@
 
     <div id="productsGrid" class="products-grid">
 
-      <!-- Journal Body Oil (ตัวเด่น) -->
+      <!-- Journal Body Oil -->
       <a href="https://s.shopee.co.th/7VFlpIOL5y" class="product-card" target="_blank" rel="noopener noreferrer">
         <div class="card-img-wrap">
           <span class="card-badge">🔥 แนะนำ</span>
@@ -192,7 +188,7 @@
         </div>
       </a>
 
-      <!-- สินค้าทั้งหมดจากชีท -->
+      <!-- สินค้าอื่นๆ -->
       <a href="https://s.shopee.co.th/4Vc3nehKzc" class="product-card" target="_blank" rel="noopener noreferrer">
         <div class="card-img-wrap">
           <img src="https://down-th.img.susercontent.com/file/th-11134207-81ztf-mctrdva5wvbiebf.webp" class="card-img" />
