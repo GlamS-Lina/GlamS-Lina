@@ -135,56 +135,31 @@
   </div>
 
   <script>
-    const csvUrl = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQUwpIODX_In3ALlnk1K5WQ5AASNnjaFniWkM6M0p1_KUK70oNGvtaF9RJ40WS78-8zqqNtxfqOq8l9/pub?gid=0&single=true&output=csv';
     let allProducts = [];
 
-    // ฟังก์ชันแยกแถว CSV ให้แม่นยำ
-    function parseCSV(text) {
-      const p = '', row = [''], ret = [row];
-      let i = 0, r = 0, s = !0, l;
-      for (l of text) {
-        if ('"' === l) {
-          if (s && l === p) row[i] += l;
-          s = !s;
-        } else if (',' === l && s) {
-          l = row[++i] = '';
-        } else if ('\n' === l && s) {
-          if ('\r' === p) row[i] = row[i].slice(0, -1);
-          row = ret[++r] = [l = '']; i = 0;
-        } else {
-          row[i] += l;
-        }
-        p = l;
-      }
-      return ret;
-    }
-
-    async function loadProducts() {
+    // ฟังก์ชันรับข้อมูล JSONP จาก Google โดยตรง (ไม่ติด CORS)
+    function handleData(json) {
       try {
-        const response = await fetch(csvUrl + '&cachebust=' + new Date().getTime());
-        const text = await response.text();
-        const data = parseCSV(text);
-        
+        const rows = json.table.rows;
         allProducts = [];
-        for (let i = 1; i < data.length; i++) {
-          const row = data[i];
-          if (!row || row.length < 2) continue;
-          
-          const title = (row[0] || '').trim();
-          const link = (row[1] || '').trim();
-          let img = (row[2] || '').trim();
+
+        rows.forEach(r => {
+          const title = r.c[0] ? r.c[0].v : '';
+          const link = r.c[1] ? r.c[1].v : '';
+          let img = r.c[2] ? r.c[2].v : '';
 
           if (img && !img.startsWith('http')) {
             img = 'https://' + img;
           }
 
-          if (title && link && link.includes('http')) {
+          if (title && link && link.toString().includes('http')) {
             allProducts.push({ title, link, img });
           }
-        }
+        });
+
         renderProducts(allProducts);
-      } catch (error) {
-        document.getElementById('productsList').innerHTML = '<div class="loading">⚠️ โหลดข้อมูลไม่สำเร็จ กรุณาลองใหม่อีกครั้ง</div>';
+      } catch (err) {
+        document.getElementById('productsList').innerHTML = '<div class="loading">⚠️ ไม่พบข้อมูลสินค้าในตาราง</div>';
       }
     }
 
@@ -216,8 +191,9 @@
       const filtered = allProducts.filter(p => p.title.toLowerCase().includes(query));
       renderProducts(filtered);
     }
-
-    loadProducts();
   </script>
+
+  <!-- ดึงข้อมูลจาก Sheets ID ของคุณโดยตรง -->
+  <script src="https://docs.google.com/spreadsheets/d/136zW1gv77dxOihcTkruyAlukD-sYy7fCdTd3OyT5p7A/gviz/tq?tqx=responseHandler:handleData&sheet=Affiliate_Products"></script>
 </body>
 </html>
